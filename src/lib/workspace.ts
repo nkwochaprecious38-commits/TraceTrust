@@ -23,14 +23,16 @@ export interface Workspace { id: string; name: string; owner_id: string; plan: P
 export async function ensureWorkspace(user: User): Promise<Workspace> {
   const db = adminClient();
   const name = (user.user_metadata?.full_name as string | undefined) ?? user.email?.split("@")[0] ?? "My";
-  await db.from("tt_profiles").upsert({ id: user.id, email: user.email?.toLowerCase(), full_name: name });
-  const { data: m } = await db.from("tt_workspace_members").select("workspace_id").eq("user_id", user.id).limit(1).maybeSingle();
+  const { error: pe } = await db.from("tt_profiles").upsert({ id: user.id, email: user.email?.toLowerCase(), full_name: name });
+  if (pe) throw new Error(pe.message);
+  const { data: m, error: me } = await db.from("tt_workspace_members").select("workspace_id").eq("user_id", user.id).limit(1).maybeSingle();
+  if (me) throw new Error(me.message);
   if (m) {
     const { data: ws } = await db.from("tt_workspaces").select("id,name,owner_id,plan").eq("id", m.workspace_id).single();
     if (ws) return ws as Workspace;
   }
   const { data: ws, error } = await db.from("tt_workspaces").insert({ name: `${name}’s workspace`, owner_id: user.id }).select("id,name,owner_id,plan").single();
-  if (error || !ws) throw new Error("Could not create workspace: " + error?.message);
+  if (error || !ws) throw new Error(error?.message ?? "Could not create workspace");
   await db.from("tt_workspace_members").insert({ workspace_id: ws.id, user_id: user.id, role: "owner" });
   await db.from("tt_projects").insert({ workspace_id: ws.id, name: "My first project" });
   return ws as Workspace;

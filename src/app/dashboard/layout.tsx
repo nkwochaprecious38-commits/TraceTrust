@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireUser, ensureWorkspace, isAdminEmail, effectivePlan } from "@/lib/workspace";
 import { PLANS } from "@/lib/plans";
 import Logo from "@/components/Logo";
+import { diagnose } from "@/lib/diagnose";
 
 export const metadata = { title: "Dashboard | TraceTrust" };
 
@@ -11,11 +12,14 @@ export default async function DashboardLayout({ children }: { children: React.Re
   try {
     ws = await ensureWorkspace(user);
     ({ plan } = await effectivePlan(ws.id));
-  } catch {
+  } catch (err) {
+    console.error("[dashboard] could not load workspace:", err);
+    const d = diagnose(err);
     return (
       <div className="mx-auto max-w-xl px-5 py-24">
-        <h1 className="serif text-4xl">Database setup needed</h1>
-        <p className="mt-4 text-dim">You’re signed in, but the TraceTrust database tables haven’t been created yet. Run <code>supabase/migrations/0001_tracetrust_core.sql</code> in the Supabase SQL editor, then reload this page.</p>
+        <h1 className="serif text-4xl">{d.title}</h1>
+        <p className="mt-4 text-dim">You’re signed in, but the app couldn’t finish setting up your workspace. {d.detail}</p>
+        <p className="mt-4 text-xs text-faint">Tip: open /api/health to see which settings the server is missing.</p>
         <form action="/auth/signout" method="post" className="mt-6"><button className="btn btn-outline btn-sm">Sign out</button></form>
       </div>
     );
