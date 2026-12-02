@@ -49,7 +49,7 @@ export default function Home() {
 
       {/* 4. LOGO MARQUEE */}
       <section className="bg-[#0c0c0d] py-8">
-        <p className="mb-8 text-center text-dim">Powering the world’s leading AI teams</p>
+        <p className="mb-8 text-center text-dim">Built for teams shipping AI agents (sample names shown, real customers coming soon)</p>
         <div className="space-y-6">
           <Marquee items={logosA} dir="l" />
           <Marquee items={logosB} dir="r" />
@@ -66,7 +66,7 @@ export default function Home() {
       {/* 6. STATS */}
       <section className="px-4 py-16 md:py-24">
         <div className="mx-auto grid max-w-3xl gap-10 text-center md:grid-cols-3">
-          {[["1 Trillion", "spans processed"], ["1 Billion", "evals per year"], ["5 Million", "SDK downloads per month"]].map(([n, l]) => (
+          {[["1 endpoint", "to ingest a trace from any language"], ["Row-level", "isolation on every workspace table"], ["From $47", "per month, billed monthly"]].map(([n, l]) => (
             <div key={n}>
               <div className="serif text-5xl md:text-[56px]">{n}</div>
               <div className="mt-3 text-sm text-dim">{l}</div>
@@ -127,7 +127,7 @@ export default function Home() {
               <div className="bg-[#0a6aa1] p-6">
                 <h3 className="text-[22px] font-medium">Tracy: Your AI engineering agent</h3>
                 <p className="mt-3 text-[15px] text-white/85">Like a coding agent, but for AI engineering. Tracy runs evals, debugs issues, and improves your agents. Give it a problem. It fixes it.</p>
-                <Link href="/docs/tracy" className="mono-label mt-5 inline-block !text-[12px] text-pink">View docs {arrow}</Link>
+                <Link href="/products/tracy" className="mono-label mt-5 inline-block !text-[12px] text-pink">View docs {arrow}</Link>
               </div>
             </article>
             <article className="overflow-hidden rounded-2xl bg-[#141416]">
@@ -139,7 +139,7 @@ export default function Home() {
               <div className="p-6">
                 <h3 className="text-[22px] font-medium">AI-native: Agent-first debugging for coding agents</h3>
                 <p className="mt-3 text-[15px] text-dim">Run agent-native workflows across Cursor, Claude Code, OpenCode and beyond to debug, evaluate and improve agents faster.</p>
-                <Link href="/docs/set-up-with-ai-assistants" className="mono-label mt-5 inline-block !text-[12px] text-pink">View docs {arrow}</Link>
+                <Link href="/docs/quickstart" className="mono-label mt-5 inline-block !text-[12px] text-pink">View docs {arrow}</Link>
               </div>
             </article>
             <article className="overflow-hidden rounded-2xl bg-[#101012] md:col-span-2">
@@ -171,14 +171,14 @@ export default function Home() {
           <span className="text-white/60">Your data stays yours,</span><br />and stays protected
         </h2>
         <ul className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-y-8 md:grid-cols-5 md:divide-x md:divide-white/15">
-          {["SOC 2", "PCI", "ISO", "GDPR", "HIPAA"].map((b) => (
+          {[["🔒", "Encrypted in transit"], ["🧱", "Tenant isolation (RLS)"], ["#", "API keys stored hashed"], ["⇩", "Export and delete on request"], ["⌂", "Self-hosting planned"]].map(([i, b]) => (
             <li key={b} className="flex flex-col items-center gap-4 px-4">
-              <div className="grid h-14 w-14 place-items-center rounded-full border border-white/40 text-[10px] text-white/60" title="Placeholder badge">{b}</div>
+              <div className="grid h-14 w-14 place-items-center rounded-full border border-white/40 text-lg text-white/80">{i}</div>
               <span className="text-[15px]">{b}</span>
             </li>
           ))}
         </ul>
-        <p className="mx-auto mt-6 max-w-xl text-xs text-white/50">Badges shown are layout placeholders. Display only the certifications TraceTrust actually holds.</p>
+        <p className="mx-auto mt-6 max-w-xl text-xs text-white/60">TraceTrust does not yet hold third-party certifications such as SOC 2. The Trust Center describes exactly what we do today.</p>
         <Link href="/trust-center" className="mono-label mt-6 inline-block !text-[12px] text-periwinkle">Trust center {arrow}</Link>
         <div aria-hidden className="absolute inset-x-0 bottom-0 flex h-20 items-end gap-[3px] opacity-70">
           {Array.from({ length: 160 }).map((_, i) => (
@@ -190,20 +190,20 @@ export default function Home() {
       {/* 10. OPEN SOURCE */}
       <section className="px-4 py-16 md:py-24">
         <div className="mx-auto max-w-[1000px] rounded-2xl bg-[#141416] p-8 md:p-14">
-          <h2 className="serif text-3xl md:text-[40px]">Built on open source &amp; open standards</h2>
+          <h2 className="serif text-3xl md:text-[40px]">Built on open formats &amp; simple standards</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
             <div className="flex gap-5">
               <div className="grid h-20 w-20 shrink-0 place-items-center bg-brand2 text-3xl text-white">◈</div>
               <div>
-                <h3 className="text-xl text-brand2">TraceTrust SDK</h3>
-                <p className="mt-2 text-sm text-dim">Host locally. Trace every LLM call, run evals, and keep control of your data with our open-source eval and observability toolkit.</p>
+                <h3 className="text-xl text-brand2">Plain HTTP ingest</h3>
+                <p className="mt-2 text-sm text-dim">Send traces from any language with one authenticated request. No proprietary agent, no lock-in, and your data stays exportable.</p>
               </div>
             </div>
             <div className="flex gap-5">
               <div className="grid h-20 w-20 shrink-0 place-items-center text-4xl text-white">⬢</div>
               <div>
-                <h3 className="text-xl">OpenTrace Conventions</h3>
-                <p className="mt-2 text-sm text-dim">GenAI semantic conventions built on OpenTelemetry. Instrument once, with no proprietary trace format.</p>
+                <h3 className="text-xl">Span-based trace model</h3>
+                <p className="mt-2 text-sm text-dim">Traces are trees of typed spans (LLM, tool, retriever, agent), modeled on familiar OpenTelemetry concepts so they map cleanly to what you already run.</p>
               </div>
             </div>
           </div>

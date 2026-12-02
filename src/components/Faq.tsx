@@ -1,9 +1,9 @@
 const qs = [
-  ["How do I get started?", "Create a free account, run one init command in your project, and your first traces appear in minutes. The SDK is open source and works with common agent frameworks."],
-  ["Does TraceTrust work with my stack?", "Yes. Instrumentation follows open OpenTelemetry-based conventions, so it works across major model providers, agent frameworks and languages."],
-  ["What about data privacy?", "You choose what is captured and where it is stored. Self-hosting is available, and we do not train models on your data."],
-  ["Can I use TraceTrust for generative AI?", "Yes. It is built for LLM apps, RAG pipelines and multi-step agents, including tool calls, retrieval and session-level evaluation."],
-  ["What’s the difference between Cloud and the open-source SDK?", "The SDK is the free, self-run toolkit for tracing and evals. Cloud adds managed storage, Signal issue detection, Tracy, team access controls and support."],
+  ["How do I get started?", "Create a free account, make an API key, and send a trace to the ingest endpoint. It is one HTTPS request from any language. The quickstart has copy-paste examples."],
+  ["Does TraceTrust work with my stack?", "If it can make an HTTPS request, yes. The ingest API is language-agnostic, and spans carry free-form attributes for model, tokens, tool names and anything else you track."],
+  ["What about data privacy?", "You decide what goes into each trace. Workspaces are isolated with row-level security, API keys are stored hashed, and you can ask us to export or delete your data."],
+  ["Can I use TraceTrust for generative AI?", "Yes. Traces model LLM calls, tool calls, retrieval and agent steps as typed spans, so multi-step agents are readable end to end."],
+  ["How does billing work?", "There is a free tier, then Starter ($47), Professional ($57) and Enterprise ($97) per month. Paid plans activate after payment is verified, and each plan has a monthly trace allowance."],
 ];
 export default function Faq() {
   return (

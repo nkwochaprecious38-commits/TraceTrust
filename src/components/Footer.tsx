@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
+import Logo from "@/components/Logo";
 import { useEffect, useState } from "react";
 
 const cols: Record<string, [string, string][]> = {
@@ -9,18 +9,16 @@ const cols: Record<string, [string, string][]> = {
     ["Tracy", "/products/tracy"],
     ["TraceStore", "/products/tracestore"],
     ["Self-hosted", "/products/self-hosted"],
-    ["Open-source SDK", "/sdk"],
-    ["Cloud Docs", "/docs"],
-    ["SDK Docs", "/docs/sdk"],
+    ["Documentation", "/docs"],
+    ["Ingest API", "/docs/api"],
     ["Pricing", "/pricing"],
   ],
   Learn: [
     ["Blog", "/blog"],
-    ["Guides, templates, and reports", "/resources"],
+    ["Guides and reports", "/resources"],
     ["A Guide to Agent Evals", "/guides/agent-evaluation"],
     ["Customers", "/customers"],
-    ["Events", "/events"],
-    ["Community", "/community"],
+        ["Community", "/community"],
     ["Glossary", "/glossary"],
   ],
   Topics: [
@@ -76,21 +74,16 @@ export default function Footer() {
         ))}
         <div className="flex flex-col items-start gap-3">
           <Link href="/signup" className="btn btn-pink btn-sm">Start free</Link>
-          {[["Book a demo", "/request-a-demo"], ["Sign In", "/login"], ["Contact", "/contact"], ["Platform Status", "/status"], ["Privacy Policy", "/privacy-policy"]].map(([l, h]) => (
+          {[["Book a demo", "/request-a-demo"], ["Sign In", "/login"], ["Contact", "/contact"], ["Privacy Policy", "/privacy-policy"]].map(([l, h]) => (
             <Link key={l} href={h} className="mono-label !text-[12px] !normal-case text-dim hover:text-ink">{l}</Link>
           ))}
-          <div className="mt-2 flex gap-3 text-dim">
-            {["LinkedIn", "X", "YouTube"].map((s) => (
-              <a key={s} href="#" aria-label={s} className="grid h-5 w-5 place-items-center border border-line text-[10px] hover:text-ink">{s[0]}</a>
-            ))}
-          </div>
         </div>
       </div>
       <div className="mx-auto mt-24 flex max-w-[1440px] flex-col justify-between gap-6 md:flex-row md:items-end">
-        <Image src="/logo.png" alt="TraceTrust" width={184} height={74} className="h-14 w-auto rounded-sm" />
+        <Logo height={72} />
         <div className="flex flex-col items-start gap-4 md:items-end">
           <p className="mono-label !text-[12px] text-dim">
-            Copyright © 2026 TraceTrust, Inc • <Link href="/privacy-policy" className="hover:text-ink">Privacy Policy</Link>
+            Copyright © 2026 TraceTrust • <Link href="/privacy-policy" className="hover:text-ink">Privacy Policy</Link>
           </p>
           <button
             onClick={toggle}

@@ -1,10 +1,16 @@
 # TraceTrust
 
-Agent observability, evaluation and improvement platform. Next.js 16, React 19, TypeScript, Tailwind 4, Supabase.
+Agent observability and evaluation platform. Next.js 16, React 19, TypeScript, Tailwind 4, Supabase.
 
-## Status
-Foundation only. Done: design system, header/footer, full homepage, `tt_` database migration, newsletter API.
-Not yet built: other marketing pages, auth, dashboard, billing, AI features. See `STAGE1-AUDIT.md` for the reference audit.
+## What works today
+- Marketing site: homepage, pricing, product, compare, docs, guides, resources, blog, glossary and company pages.
+- Auth: sign-up, sign-in, sign-out, password reset, protected `/dashboard` and `/admin` routes.
+- App: overview, projects and API keys, traces list and detail, billing, settings.
+- Ingest API: `POST /api/v1/traces` with a project API key; enforces the plan's monthly trace limit.
+- Payments: plans activate only after verified payment (see below).
+
+## Not built yet
+Evaluators, datasets, issue detection (Beacon), the AI assistant (Tracy, needs `GEMINI_API_KEY`), TraceStore warehouse export and self-hosting. These pages are labelled "coming soon" on the site.
 
 ## Setup
 ```bash
@@ -13,17 +19,22 @@ npm install
 npm run dev
 ```
 
-## Database
-This Supabase project is shared with other apps. Every TraceTrust object is prefixed `tt_` and the
-migration never touches existing tables. Run `supabase/migrations/0001_tracetrust_core.sql` in the
-Supabase SQL editor before using any database-backed feature (the newsletter form needs it).
-
-## Secrets
-`SUPABASE_SERVICE_ROLE_KEY` bypasses Row Level Security: server-only, never commit it. `.env*` is git-ignored.
+## Database (required once)
+The Supabase project is shared with other apps. Every TraceTrust object is prefixed `tt_` and the migration never
+touches existing tables. Paste `supabase/migrations/0001_tracetrust_core.sql` into the Supabase SQL editor and run it.
+Until then the dashboard shows a setup notice, and the newsletter, contact and ingest endpoints cannot store data.
 
 ## Payments
-Plans link to Selar hosted checkouts via `NEXT_PUBLIC_PLAN_LINK_*`. A redirect is not proof of payment:
-subscriptions only become `active` after verified confirmation (webhook or admin approval), not yet implemented.
+Plans: Starter $47, Professional $57, Enterprise $97 per month, via Selar hosted checkout links in `NEXT_PUBLIC_PLAN_LINK_*`.
+A redirect proves nothing, so a plan is activated only by:
+1. **Webhook** `POST /api/webhooks/selar?token=$SELAR_WEBHOOK_SECRET`. Applied automatically only when the status is paid, the currency is USD,
+   the amount matches a plan and the buyer email matches an account. Anything else is stored as `needs_review`.
+   The payload field names are best-effort guesses; verify against a real Selar payload before relying on it.
+2. **Admin approval** at `/admin/payments` (emails in `ADMIN_EMAILS`) for claims and unmatched events.
+Each order reference can be applied only once. One verified payment grants 31 days.
+
+## Secrets
+`SUPABASE_SERVICE_ROLE_KEY` bypasses Row Level Security: server-only, never commit it. `.env*` is git-ignored except `.env.example`.
 
 ## Placeholders to replace before launch
-Customer logos, testimonials, compliance badges and the stats row are layout placeholders, not real claims.
+Sample customer names in the logo strip, testimonials, plan usage limits (chosen by the developer, not the business), and the privacy policy text (needs legal review).

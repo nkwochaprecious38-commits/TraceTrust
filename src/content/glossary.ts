@@ -1,0 +1,18 @@
+export const glossary: [string, string][] = [
+  ["Agent", "A program that uses a language model to decide which actions to take, often calling tools over several steps to complete a goal."],
+  ["Trace", "The complete record of one run: from the incoming request through every step to the final response."],
+  ["Span", "One step inside a trace, such as a model call or tool call, with its own timing and details."],
+  ["Observability", "The ability to understand what a system is doing from the data it emits. For AI, this includes inputs, outputs and intermediate steps."],
+  ["Evaluation (eval)", "A repeatable check that measures the quality of a model or agent output against a defined standard."],
+  ["LLM-as-a-judge", "Using a language model with a rubric to score another model’s output."],
+  ["Dataset", "A saved collection of example inputs, and optionally expected outputs, used to test changes."],
+  ["Groundedness", "Whether the claims in an answer are supported by the evidence the model was given."],
+  ["Hallucination", "A confident output that is not supported by the input or by facts."],
+  ["Retrieval-augmented generation (RAG)", "A pattern where relevant documents are fetched and given to the model so it can answer from them."],
+  ["Tool call", "A request from a model to run an external function, such as a search or a database lookup."],
+  ["Guardrail", "A check or rule that blocks or corrects outputs that break a policy."],
+  ["Regression", "A change that makes behaviour worse than before, often in a case that used to work."],
+  ["Latency (P95)", "The time within which 95 percent of runs finish. It shows slow runs that averages hide."],
+  ["Token", "The unit of text a model reads and writes, used to measure length and cost."],
+  ["Prompt", "The instructions and context sent to a model for a single call."],
+];

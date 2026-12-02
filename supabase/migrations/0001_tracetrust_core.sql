@@ -13,7 +13,7 @@ create table if not exists public.tt_workspaces (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 1 and 80),
   owner_id uuid not null references auth.users(id) on delete cascade,
-  plan text not null default 'free' check (plan in ('free','starter','growth','scale')),
+  plan text not null default 'free' check (plan in ('free','starter','professional','enterprise')),
   created_at timestamptz not null default now()
 );
 
@@ -98,10 +98,12 @@ create table if not exists public.tt_issues (
 create table if not exists public.tt_subscriptions (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.tt_workspaces(id) on delete cascade,
-  plan text not null check (plan in ('starter','growth','scale')),
-  status text not null default 'pending' check (status in ('pending','active','cancelled')),
-  payment_ref text unique,           -- set only after verified confirmation (webhook or admin)
-  verified_at timestamptz,
+  plan text not null check (plan in ('starter','professional','enterprise')),
+  status text not null default 'active' check (status in ('active','expired','cancelled')),
+  payment_ref text unique,           -- order reference; unique so one payment can never be applied twice
+  verified_via text not null check (verified_via in ('webhook','admin')),
+  verified_at timestamptz not null default now(),
+  current_period_end timestamptz not null,
   created_at timestamptz not null default now()
 );
 
@@ -123,6 +125,31 @@ create table if not exists public.tt_demo_requests (
   id uuid primary key default gen_random_uuid(),
   name text not null, email text not null, company text, message text,
   created_at timestamptz not null default now()
+);
+
+-- Payment confirmation. Rows are written only by server code (service role) after verification.
+create table if not exists public.tt_payment_events (
+  id uuid primary key default gen_random_uuid(),
+  source text not null default 'selar',
+  raw jsonb not null,
+  email text, amount_usd numeric, order_ref text,
+  outcome text not null check (outcome in ('applied','needs_review','duplicate','rejected')),
+  note text,
+  created_at timestamptz not null default now()
+);
+create index if not exists tt_payment_events_ref on public.tt_payment_events (order_ref);
+
+-- A signed-in user saying "I paid"; never grants access by itself. An admin approves it.
+create table if not exists public.tt_payment_claims (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.tt_workspaces(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  plan text not null check (plan in ('starter','professional','enterprise')),
+  checkout_email text not null,
+  order_ref text,
+  status text not null default 'pending' check (status in ('pending','approved','rejected')),
+  created_at timestamptz not null default now(),
+  decided_at timestamptz
 );
 
 -- Membership helper (security definer avoids recursive RLS on tt_workspace_members).
@@ -151,6 +178,8 @@ alter table public.tt_subscriptions enable row level security;
 alter table public.tt_usage_events enable row level security;
 alter table public.tt_newsletter_subscribers enable row level security; -- no policies: service role only
 alter table public.tt_demo_requests enable row level security;          -- no policies: service role only
+alter table public.tt_payment_events enable row level security;         -- no policies: service role only
+alter table public.tt_payment_claims enable row level security;
 
 create policy tt_profiles_self on public.tt_profiles for all to authenticated
   using (id = auth.uid()) with check (id = auth.uid());
@@ -182,3 +211,9 @@ create policy tt_issues_all on public.tt_issues for all to authenticated
 -- Subscriptions and usage are read-only for users; writes happen server-side after verified payment.
 create policy tt_subs_select on public.tt_subscriptions for select to authenticated using (public.tt_is_member(workspace_id));
 create policy tt_usage_select on public.tt_usage_events for select to authenticated using (public.tt_is_member(workspace_id));
+
+create policy tt_claims_select on public.tt_payment_claims for select to authenticated using (user_id = auth.uid());
+create policy tt_claims_insert on public.tt_payment_claims for insert to authenticated
+  with check (user_id = auth.uid() and status = 'pending' and public.tt_is_member(workspace_id));
+
+-- Contact/lead forms and API-key lookups run server-side with the service role.
