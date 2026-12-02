@@ -21,7 +21,7 @@ npm run dev
 
 ## Database (required once)
 The Supabase project is shared with other apps. Every TraceTrust object is prefixed `tt_` and the migration never
-touches existing tables. Paste `supabase/migrations/0001_tracetrust_core.sql` into the Supabase SQL editor and run it.
+touches existing tables. Paste each file in `supabase/migrations/` into the Supabase SQL editor and run them in order: `0001_tracetrust_core.sql` (tables, RLS) then `0002_tracetrust_grants.sql` (least-privilege table grants; this project does not auto-grant new tables to signed-in users, so without it the dashboard shows empty data).
 Until then the dashboard shows a setup notice, and the newsletter, contact and ingest endpoints cannot store data.
 
 ## Payments
