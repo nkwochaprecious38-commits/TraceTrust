@@ -3,7 +3,7 @@ const qs = [
   ["Does TraceTrust work with my stack?", "Yes. Instrumentation follows open OpenTelemetry-based conventions, so it works across major model providers, agent frameworks and languages."],
   ["What about data privacy?", "You choose what is captured and where it is stored. Self-hosting is available, and we do not train models on your data."],
   ["Can I use TraceTrust for generative AI?", "Yes. It is built for LLM apps, RAG pipelines and multi-step agents, including tool calls, retrieval and session-level evaluation."],
-  ["What’s the difference between Cloud and the open-source SDK?", "The SDK is the free, self-run toolkit for tracing and evals. Cloud adds managed storage, Signal issue detection, Alyx, team access controls and support."],
+  ["What’s the difference between Cloud and the open-source SDK?", "The SDK is the free, self-run toolkit for tracing and evals. Cloud adds managed storage, Signal issue detection, Tracy, team access controls and support."],
 ];
 export default function Faq() {
   return (

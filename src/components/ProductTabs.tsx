@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-const tabs = ["Observe", "Evaluate", "Learn", "Alyx"] as const;
+const tabs = ["Observe", "Evaluate", "Learn", "Tracy"] as const;
 const issues = [
   ["LLM invents financial claims absent from tool output", "llm_response_generation", 3],
   ["100% of agent runs execute with no guardrail safety check", "guardrail_safety_check", 2],
@@ -16,8 +16,8 @@ export default function ProductTabs() {
           <span className="ml-auto rounded bg-white px-3 py-1 text-xs text-black">Online evaluators 1</span>
         </div>
         <div className="flex gap-5 border-b border-white/10 px-4 py-2 text-xs text-white/60">
-          {["Traces", "Spans", "Sessions", "Agent graph", "Evals & metrics", "Signal"].map((x) => (
-            <span key={x} className={x === "Signal" ? "border-b-2 border-brand2 pb-1 text-white" : ""}>{x}</span>
+          {["Traces", "Spans", "Sessions", "Agent graph", "Evals & metrics", "Beacon"].map((x) => (
+            <span key={x} className={x === "Beacon" ? "border-b-2 border-brand2 pb-1 text-white" : ""}>{x}</span>
           ))}
         </div>
         <div className="grid gap-px bg-white/10 md:grid-cols-[1fr_1fr]">

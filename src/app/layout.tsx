@@ -11,7 +11,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = {
   title: "TraceTrust | Agent Observability, Evaluation & Improvement Platform",
   description:
-    "TraceTrust turns production signals into continual learning so your AI agents improve with every interaction.",
+    "TraceTrust turns every live run into evidence so your AI agents improve with each release.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

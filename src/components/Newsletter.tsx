@@ -16,7 +16,7 @@ export default function Newsletter() {
       <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-6 md:flex-row md:items-center">
         <div>
           <h2 className="serif text-3xl md:text-4xl">Get the latest on AI &amp; Observability</h2>
-          <p className="mt-3 max-w-sm text-[15px]">Sign up for our newsletter, <strong>The Evaluator</strong>, and stay in the know with updates and new resources.</p>
+          <p className="mt-3 max-w-sm text-[15px]">Sign up for our newsletter, <strong>The Trace Log</strong>, and stay in the know with updates and new resources.</p>
         </div>
         {state === "ok" ? <p role="status" className="text-lg">You’re in. Check your inbox soon.</p> : (
           <form onSubmit={submit} className="flex w-full max-w-md">

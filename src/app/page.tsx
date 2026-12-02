@@ -34,10 +34,10 @@ export default function Home() {
       <section className="bg-[#0c0c0d] px-4 pb-16 pt-14 md:pt-16">
         <div className="mx-auto max-w-[1440px]">
           <h1 className="serif max-w-[760px] text-[40px] leading-[1.15] md:text-[60px] md:leading-[72px]">
-            The agent observability and evaluation platform.
+            Agent observability and evaluation you can trust.
           </h1>
           <p className="mt-7 max-w-[400px] text-lg text-dim">
-            Turn production signals into continual learning so your agents improve with every interaction.
+            Every live run becomes evidence, and every piece of evidence makes your agents better.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/signup" className="btn btn-pink">Start free</Link>
@@ -79,7 +79,7 @@ export default function Home() {
       <section className="px-5 py-12 md:py-24">
         <div className="mx-auto max-w-[1280px]">
           <p className="eyebrow">TraceTrust Cloud: the agent experience</p>
-          <h2 className="serif mt-5 max-w-[520px] text-4xl md:text-5xl md:leading-[57px]">Agent debugging needs end-to-end workflows</h2>
+          <h2 className="serif mt-5 max-w-[520px] text-4xl md:text-5xl md:leading-[57px]">Debugging agents takes a full workflow</h2>
           <div className="mt-14 grid items-start gap-10 lg:grid-cols-[400px_1fr]">
             <div className="space-y-6">
               {[
@@ -104,9 +104,9 @@ export default function Home() {
         <div className="mx-auto max-w-[1280px]">
           <p className="eyebrow">Built for AI engineers</p>
           <div className="mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="serif max-w-[520px] text-4xl md:text-5xl md:leading-[57px]">Infrastructure for self-improving agents</h2>
+            <h2 className="serif max-w-[520px] text-4xl md:text-5xl md:leading-[57px]">The foundation for agents that keep getting better</h2>
             <p className="max-w-[340px] text-[15px] text-dim">
-              Teams can build agents faster than they can review traces. Signal surfaces what matters, uncovers root causes, and drafts review-ready fixes.
+              Teams can build agents faster than they can review traces. Beacon surfaces what matters, uncovers root causes, and drafts review-ready fixes.
             </p>
           </div>
           <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -125,9 +125,9 @@ export default function Home() {
                 </div>
               </div>
               <div className="bg-[#0a6aa1] p-6">
-                <h3 className="text-[22px] font-medium">Alyx: Your AI engineering agent</h3>
-                <p className="mt-3 text-[15px] text-white/85">Like a coding agent, but for AI engineering. Alyx runs evals, debugs issues, and improves your agents. Give it a problem. It fixes it.</p>
-                <Link href="/docs/alyx" className="mono-label mt-5 inline-block !text-[12px] text-pink">View docs {arrow}</Link>
+                <h3 className="text-[22px] font-medium">Tracy: Your AI engineering agent</h3>
+                <p className="mt-3 text-[15px] text-white/85">Like a coding agent, but for AI engineering. Tracy runs evals, debugs issues, and improves your agents. Give it a problem. It fixes it.</p>
+                <Link href="/docs/tracy" className="mono-label mt-5 inline-block !text-[12px] text-pink">View docs {arrow}</Link>
               </div>
             </article>
             <article className="overflow-hidden rounded-2xl bg-[#141416]">
@@ -168,7 +168,7 @@ export default function Home() {
       {/* 9. SECURITY BAND */}
       <section className="relative overflow-hidden bg-violet px-5 pb-28 pt-20 text-center">
         <h2 className="serif text-4xl md:text-5xl md:leading-[57px]">
-          <span className="text-white/60">Your data stays yours</span><br />And stays secure
+          <span className="text-white/60">Your data stays yours,</span><br />and stays protected
         </h2>
         <ul className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-y-8 md:grid-cols-5 md:divide-x md:divide-white/15">
           {["SOC 2", "PCI", "ISO", "GDPR", "HIPAA"].map((b) => (
@@ -224,7 +224,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1000px] overflow-hidden rounded-lg bg-[#0c0c0d]">
           <div className="flex flex-col items-start justify-between gap-6 p-8 md:flex-row md:items-end md:p-10">
             <div>
-              <h2 className="serif text-5xl">Don’t ship vibes.</h2>
+              <h2 className="serif text-5xl">Ship with proof.</h2>
               <p className="mt-4 max-w-md text-sm text-dim">TraceTrust gives AI teams observability and evals to understand and improve agent performance.</p>
             </div>
             <div className="flex flex-wrap gap-3">

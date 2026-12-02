@@ -30,10 +30,10 @@ export default function Header() {
   return (
     <div className="sticky top-0 z-50">
       <Link
-        href="/products/signal"
+        href="/products/beacon"
         className="block bg-[#3a1b9a] py-2 text-center text-[15px] text-white hover:brightness-110"
       >
-        Signal is here: <span className="underline-offset-4 hover:underline">Find issues. Get proposed fixes →</span>
+        Beacon is here: <span className="underline-offset-4 hover:underline">Find issues. Get proposed fixes →</span>
       </Link>
       <header className="border-b border-line bg-[#0c0c0d] text-white" onMouseLeave={() => setOpen(null)}>
         <div className="mx-auto flex h-12 max-w-[1440px] items-center gap-6 px-4">

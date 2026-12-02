@@ -3,7 +3,7 @@ import { useState } from "react";
 // Placeholder quotes: swap in real, approved customer quotes before launch.
 const items = [
   { co: "Northwind Labs", q: "We rely on TraceTrust for both pre-launch development and post-launch debugging.", n: "Sample Name", r: "Staff Engineer" },
-  { co: "Lumen AI", q: "Signal found the regression before our users did, and handed us the fix.", n: "Sample Name", r: "Head of ML" },
+  { co: "Lumen AI", q: "Beacon found the regression before our users did, and handed us the fix.", n: "Sample Name", r: "Head of ML" },
   { co: "Parcelo", q: "Evals went from a spreadsheet to a pipeline we trust every release.", n: "Sample Name", r: "AI Lead" },
 ];
 export default function Testimonials() {

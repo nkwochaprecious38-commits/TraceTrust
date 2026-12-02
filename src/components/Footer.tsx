@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 const cols: Record<string, [string, string][]> = {
   Platform: [
     ["TraceTrust Cloud", "/products/cloud"],
-    ["Alyx", "/products/alyx"],
+    ["Tracy", "/products/tracy"],
     ["TraceStore", "/products/tracestore"],
     ["Self-hosted", "/products/self-hosted"],
     ["Open-source SDK", "/sdk"],
