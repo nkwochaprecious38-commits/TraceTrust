@@ -7,7 +7,7 @@ export const resources: Article[] = [
       { h: "The problem with spot checks", p: ["Trying five prompts before a release feels like testing and is not. It misses rare failures, can’t be repeated and can’t be compared across versions."] },
       { h: "A minimal evaluation process", bullets: ["Collect real inputs from production traces.", "Write the failure modes you care about as explicit checks.", "Run the checks automatically on every candidate change.", "Review the failures, not the averages."] },
       { h: "Datasets", p: ["Save interesting traces as a dataset. Include normal cases, edge cases and past incidents. Version the dataset so a score today means the same thing next month."] },
-      { h: "Where TraceTrust fits", p: ["TraceTrust stores your traces with their spans so the examples you evaluate are the ones that really happened. Evaluator tooling is on the roadmap; today you can capture and inspect the traces that feed it."] },
+      { h: "Where TraceTrust fits", p: ["TraceTrust stores your traces with their spans so the examples you evaluate are the ones that really happened. Today you can capture traces, score them with rule-based evaluators (latency, errors, step count, output text) and turn failures into issues. AI-judge evaluators and datasets are on the roadmap."] },
     ] },
   { slug: "ai-roi-framework", eyebrow: "Resource", title: "Proving the ROI of an AI feature with evals",
     lead: "Leadership asks whether the AI feature is worth it. Quality measurements give you an answer that survives the question.",

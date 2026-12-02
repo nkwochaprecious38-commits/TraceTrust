@@ -7,6 +7,7 @@ export const products: Product[] = [
     cards: [
       { title: "End-to-end traces", text: "Capture the whole run: model calls, tool calls, retrieval and agent steps as nested, typed spans." },
       { title: "Projects and API keys", text: "Separate agents and environments, issue a key per service and revoke it in one click." },
+      { title: "Evaluators and issues", text: "Score recent traces with rule-based checks. Failures become issues with links to the exact traces." },
       { title: "Usage and plans", text: "See traces used against your monthly allowance, and upgrade from the billing page." },
     ],
     sections: [
@@ -22,7 +23,7 @@ export const products: Product[] = [
     ],
     sections: [{ h: "Status", p: ["Tracy is on the roadmap and depends on the evaluation tooling that comes first. Join the waitlist and we will tell you when early access opens."] }] },
   { slug: "beacon", name: "Beacon", status: "soon", tagline: "Find issues. Get proposed fixes.",
-    lead: "Beacon is planned to scan production traces for recurring problems and group them into reviewable issues. It is not available yet.",
+    lead: "Rule-based evaluators already raise issues when checks fail. Beacon is planned to go further: scanning production traces for recurring problems you did not write a rule for. That part is not available yet.",
     cards: [
       { title: "Surfaces patterns", text: "Group similar failures instead of paging you for each one." },
       { title: "Shows evidence", text: "Every issue links to the traces that support it." },

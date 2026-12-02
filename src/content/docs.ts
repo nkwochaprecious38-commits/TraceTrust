@@ -22,6 +22,13 @@ export const docs: Article[] = [
       { h: "Span", p: ["A span is one step inside the trace. Spans form a tree through their parent index. Use kind to say what the step was: llm, tool, retriever, agent, chain or eval."] },
       { h: "Attributes", p: ["Attach anything useful to a span as attributes: model name, token counts, tool arguments, document ids. Attributes are free-form JSON."] },
     ] },
+  { slug: "evaluators", eyebrow: "Docs", title: "Evaluators and issues",
+    lead: "Score traces with deterministic rules and track what fails.",
+    sections: [
+      { h: "Rules", bullets: ["Latency under N ms.", "Trace did not error.", "Steps (span count) under N.", "Output contains, or does not contain, some text (case-insensitive)."] },
+      { h: "Running an evaluator", p: ["Create an evaluator for a project, then run it. It scores that project’s latest 200 traces. Re-running replaces earlier scores, so results never double-count."] },
+      { h: "Issues", p: ["When an evaluator has failures, TraceTrust keeps one open issue for it with links to the failing traces. Severity is high at 50% failing or more, medium at 20% or more, otherwise low. When a re-run finds no failures, the issue closes itself. AI-judge evaluators are not available yet."] },
+    ] },
   { slug: "projects-and-keys", eyebrow: "Docs", title: "Projects and API keys",
     lead: "How to organise traffic and control access.",
     sections: [

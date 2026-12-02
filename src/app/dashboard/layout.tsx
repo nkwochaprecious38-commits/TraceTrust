@@ -20,7 +20,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       </div>
     );
   }
-  const nav = [["Overview", "/dashboard"], ["Traces", "/dashboard/traces"], ["Projects & keys", "/dashboard/projects"], ["Billing", "/dashboard/billing"], ["Settings", "/dashboard/settings"]];
+  const nav = [["Overview", "/dashboard"], ["Traces", "/dashboard/traces"], ["Evaluators", "/dashboard/evaluators"], ["Issues", "/dashboard/issues"], ["Projects & keys", "/dashboard/projects"], ["Billing", "/dashboard/billing"], ["Settings", "/dashboard/settings"]];
   if (isAdminEmail(user.email)) nav.push(["Admin: payments", "/admin/payments"]);
   return (
     <div className="mx-auto grid min-h-[calc(100vh-72px)] max-w-[1440px] md:grid-cols-[240px_1fr]">
